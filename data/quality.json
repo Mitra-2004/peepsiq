@@ -1,0 +1,9 @@
+{
+  "foreign_key_errors": 0,
+  "employee_count": 600,
+  "candidate_count": 1500,
+  "departments": 10,
+  "attendance_rows": 10417,
+  "review_rows": 3195,
+  "end_date": "2026-11-26"
+}

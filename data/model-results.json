@@ -1,0 +1,54 @@
+{
+  "selected": "Logistic regression",
+  "test_size": 150,
+  "train_size": 450,
+  "auc": 0.548,
+  "precision": 0.141,
+  "recall": 0.45,
+  "f1": 0.214,
+  "confusion": [
+    [
+      75,
+      55
+    ],
+    [
+      11,
+      9
+    ]
+  ],
+  "cross_validation": {
+    "Prior baseline": 0.5,
+    "Logistic regression": 0.615
+  },
+  "example": {
+    "input": "satisfaction 2/5, overtime 22 hours, department Sales",
+    "probability": 0.789,
+    "intercept": -0.149,
+    "contributions": [
+      {
+        "feature": "satisfaction",
+        "effect": 0.768
+      },
+      {
+        "feature": "overtime",
+        "effect": 0.437
+      },
+      {
+        "feature": "department_4",
+        "effect": 0.264
+      }
+    ]
+  },
+  "eda": {
+    "class_counts": {
+      "0": 519,
+      "1": 81
+    },
+    "missing_features": 0,
+    "overtime_mean_by_class": {
+      "0": 12.19,
+      "1": 13.94
+    }
+  },
+  "limitations": "Synthetic exit labels depend partly on the same inputs, and the split is stratified rather than time-based. Class weighting can distort probability calibration. Department is a potential proxy. This aggregate demo should never guide individual employment decisions."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "peepsiq",
+  "private": true,
+  "scripts": {
+    "dev": "python preview.py",
+    "check": "node --check web/app.js"
+  }
+}

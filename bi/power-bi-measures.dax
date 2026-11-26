@@ -1,0 +1,71 @@
+// Use with the prepared Monthly KPI table. Bind slicers to Month and Department ID.
+// Integer department 0 is the materialized organization total.
+// Each measure requires one month and one department to avoid mixing grains.
+Active Headcount =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[active])
+)
+
+Opening Headcount =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[opening])
+)
+
+Hires =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[hires])
+)
+
+Exits =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[exits])
+)
+
+Turnover Rate =
+DIVIDE([Exits], DIVIDE([Opening Headcount] + [Active Headcount], 2))
+
+Retention Rate =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    DIVIDE(MAX('Monthly KPI'[retention]), 100)
+)
+
+Absence Rate =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    DIVIDE(MAX('Monthly KPI'[absent]), MAX('Monthly KPI'[scheduled]))
+)
+
+Recruiting Conversion =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    DIVIDE(MAX('Monthly KPI'[hired]), MAX('Monthly KPI'[applications]))
+)
+
+Offer Acceptance =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    DIVIDE(MAX('Monthly KPI'[hired]), MAX('Monthly KPI'[offers]))
+)
+
+Time to Hire =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[time_to_hire])
+)
+
+Budget Variance =
+IF(
+    HASONEVALUE('Monthly KPI'[month]) && HASONEVALUE('Monthly KPI'[department_id]),
+    MAX('Monthly KPI'[payroll]) - MAX('Monthly KPI'[budget])
+)
+
+Training Completion =
+DIVIDE(
+    CALCULATE(COUNTROWS('Review'), 'Review'[training] = "Complete"),
+    COUNTROWS('Review')
+)

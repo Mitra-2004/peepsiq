@@ -1,0 +1,65 @@
+[
+  {
+    "id": "UAT-01",
+    "module": "Access",
+    "scenario": "Unauthenticated, employee, manager and HRIT permission boundaries",
+    "actual": "401 before login; employee scope, manager scope, compensation restrictions and 403s verified.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-02",
+    "module": "Analytics",
+    "scenario": "Reconcile web totals, test filtering and export",
+    "actual": "Headcount 519, absence 1.7%, six snapshots, department filter and CSV export checked.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-03",
+    "module": "Recruiting",
+    "scenario": "Hire applicant to HRIS, onboarding and idempotency",
+    "actual": "Invalid jump rejected. Six stages completed, one employee and three onboarding tasks persisted.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-04",
+    "module": "Workflow",
+    "scenario": "Leave approval and repeated decision",
+    "actual": "Two approval stages enforced. Balance 19 \u2192 17; repeat decision returned 409.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-05",
+    "module": "HRIS",
+    "scenario": "Effective-dated changes, redaction and separation",
+    "actual": "Created, edited, recorded dated changes and completed offboarding with three tasks; access to CTC history blocked.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-06",
+    "module": "HRIT",
+    "scenario": "Workflow threshold and invalid stage definition",
+    "actual": "Duplicate approvers rejected; configured threshold and new deadline applied.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-07",
+    "module": "Migration",
+    "scenario": "CSV and Excel preview, error detection and commit",
+    "actual": "Both input formats previewed 1 valid and 2 rejected; Excel import persisted once; repeated CSV import inserted zero.",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-08",
+    "module": "Integration",
+    "scenario": "Failure, retry, successful attendance and payroll",
+    "actual": "Attendance failure and retry logged, valid feed updated, payroll written (521 rows).",
+    "status": "PASS"
+  },
+  {
+    "id": "UAT-09",
+    "module": "Service desk",
+    "scenario": "Ticket triage and mandatory evidence",
+    "actual": "Employee raised ticket. HRIT closure required root cause and resolution; final state persisted.",
+    "status": "PASS"
+  }
+]

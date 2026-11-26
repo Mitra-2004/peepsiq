@@ -1,0 +1,11 @@
+id,name,budget,cost_centre
+1,Engineering,3835000,CC-101
+2,Client Success,4070000,CC-102
+3,Operations,4305000,CC-103
+4,Sales,4540000,CC-104
+5,People,4775000,CC-105
+6,Finance,5010000,CC-106
+7,Product,5245000,CC-107
+8,Quality,5480000,CC-108
+9,Data,5715000,CC-109
+10,Facilities,5950000,CC-110

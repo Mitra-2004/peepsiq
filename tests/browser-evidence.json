@@ -1,0 +1,9 @@
+[
+  {
+    "id": "UAT-10",
+    "module": "Chromium",
+    "scenario": "Recruiter entry, directory search, candidate creation, payroll sync, incident creation and theme persistence and Excel migration preview",
+    "actual": "Observed the landing and overview. Searched E0011 and opened the profile, added a synthetic candidate, reconciled 519 payroll records, opened a service ticket and confirmed dark theme after reloading. Excel upload preview showed one valid row and two rejected.",
+    "status": "PASS"
+  }
+]

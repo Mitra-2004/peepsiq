@@ -1,0 +1,41 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8482c684b3f4bf14de1b",
+  "displayName": "Workforce and Attrition Intelligence",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101310'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "b2b2842bded04d5e8a9f",
+      "target": "c51a0c7112986f8c2423",
+      "type": "DataFilter"
+    }
+  ]
+}

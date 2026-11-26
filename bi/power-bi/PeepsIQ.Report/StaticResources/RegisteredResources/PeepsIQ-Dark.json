@@ -1,0 +1,39 @@
+{
+  "name": "PeepsIQ Dark",
+  "background": "#101310",
+  "foreground": "#F0F1E9",
+  "tableAccent": "#D8EF98",
+  "dataColors": [
+    "#D8EF98",
+    "#8AB7A6",
+    "#DBAC8C",
+    "#90A8D1",
+    "#BBA1CD",
+    "#D1B86F"
+  ],
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#BEC7BA",
+      "fontSize": 11
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F0F1E9",
+      "fontSize": 13
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F0F1E9",
+      "fontSize": 24
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#F0F1E9",
+      "fontSize": 12
+    }
+  },
+  "good": "#D8EF98",
+  "neutral": "#D1B86F",
+  "bad": "#DBAC8C"
+}

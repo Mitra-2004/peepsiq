@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "da0495d6529ea48f8b9c",
+  "displayName": "Recruitment and Talent Acquisition",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101310'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "e3cae16866a82e00b6fb",
+      "target": "9d4adbb3bcca2a4a236b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "218d8c46b2d142e25104",
+      "target": "9d4adbb3bcca2a4a236b",
+      "type": "DataFilter"
+    }
+  ]
+}

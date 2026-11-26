@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "14d2d665472d68271b68",
+  "displayName": "Performance and Employee Engagement",
+  "displayOption": "FitToPage",
+  "height": 800,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#101310'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "63c82d05b407c1965fba",
+      "target": "2a383f256ff2d8d869e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8ce060a559455db79b8d",
+      "target": "2a383f256ff2d8d869e4",
+      "type": "DataFilter"
+    }
+  ]
+}

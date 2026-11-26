@@ -1,15 +1,9 @@
-# Power BI authoring inputs
+# PeepsIQ Power BI
 
-The interactive Power BI report remains pending. This folder includes a prepared snapshot and DAX calculations for authoring and verification.
+Open [the editable report project](power-bi/README.md) for setup, five report pages, and a department drill-through page. The model holds its own synthetic snapshot in Power Query partitions. It uses separate relationship paths from Month and Department to workforce, recruiting, attendance and reviews, with a company-grain snapshot to keep official totals distinct from department rollups.
 
-Import monthly-kpis.csv as Monthly KPI and the source CSVs from data. Make department IDs and counts whole numbers, measures decimal or currency as applicable, and employee and candidate dates type Date. Add department 0 as Company to the reporting department dimension before relating it to the monthly snapshots. Relate department to employee and requisition, employee to attendance and review, and requisition to candidate. Use single-direction filtering from dimension to fact. Keep the executive KPI visual at one month and one reporting department at a time.
+- [Build script](build_power_bi.py) regenerates the project from the repository's CSV snapshot.
+- [Verification script](verify_power_bi.py) checks relationship keys, field bindings, report structure and November 2026 Excel reconciliation. Use the optional `--schemas` switch with `jsonschema` installed to validate all schema-bearing report definitions.
+- [Monthly source](monthly-kpis.csv) and [original DAX handoff](power-bi-measures.dax) remain available for standalone reference. The report's implemented DAX lives in its semantic model.
 
-| Page | Visuals and interactions |
-|---|---|
-| Executive HR Overview | Headcount, turnover, retention and variance KPIs. Time trend by month and department visual with links to workforce. |
-| Recruitment and Talent Acquisition | Pipeline by stage and source, conversion and time-to-hire. Detail by requisition. |
-| Workforce and Attrition Intelligence | Active workforce over time, departures by exit type and department. Drill-through department. |
-| Compensation and Attendance | Department payroll and budget variance, monthly absence and overtime by department. |
-| Performance and Employee Engagement | Training completion, review scores and goal completion by department and quarter. |
-
-Return KPI values using 0.0% precision for rates. Verify November 2026, Company headcount 519, hires 0, exits 6, turnover 1.1%, retention 98.9%, absence 1.7%, time to hire blank, payroll INR 49,735,000, variance INR 810,000. These figures correspond to the seed, before any session changes.
+The project contains native visuals and editable PBIR, with slicers, chart tooltips and cross-filter interactions defined. Microsoft schema validation and offline reconciliation passed. Windows Power BI Desktop rendering, refresh and interaction playback remain unverified.

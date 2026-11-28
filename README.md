@@ -58,6 +58,8 @@ python model.py
 npm run check
 ~~~
 
+Run the acceptance script without Python's `-O` flag or `PYTHONOPTIMIZE`, because its checks use `assert`. It creates a temporary SQLite database and rewrites `tests/api-evidence.json` with the current results; inspect that file before committing any generated evidence. A failing case produces a nonzero exit status. Cases share the temporary database and run in sequence, so later failures may be consequences of an earlier failure.
+
 The test verifies employee scope, analytics, candidate handoff, approval order, employee history, migration, integrations and ticket resolution on a temporary database. The browser smoke script is available for an environment with Chromium and Playwright. See the acceptance summary for the interactions verified in this release. For Docker, mount a writable directory at /var/lib/peepsiq and expose port 8000. Container deployment was not tested. The public Vercel release passed hosted smoke tests for access, persistence, recruiting, leave, import and payroll.
 
 The SQLite and PostgreSQL schemas are distinct. PostgreSQL DDL is supplied for porting, with application queries and runtime use verified only on SQLite. Power BI is supplied as an editable PBIP project. Its report schemas, model bindings and KPI reconciliation passed offline validation. Desktop rendering and publication, and native Excel pivot/slicer features, remain unverified. All operational data and compensation figures are fictional and the attrition model has no role in employment decisions.

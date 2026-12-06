@@ -70,3 +70,5 @@ The SQLite and PostgreSQL schemas are distinct. PostgreSQL DDL is supplied for p
 - [Snapshot expiry boundaries](docs/snapshot-expiry-checks.md)
 
 - [Workforce reporting reconciliation](docs/reporting-reconciliation-checks.md)
+
+- [Synthetic workspace privacy review](docs/workspace-privacy-review.md)

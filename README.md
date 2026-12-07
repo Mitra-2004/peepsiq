@@ -72,3 +72,5 @@ The SQLite and PostgreSQL schemas are distinct. PostgreSQL DDL is supplied for p
 - [Workforce reporting reconciliation](docs/reporting-reconciliation-checks.md)
 
 - [Synthetic workspace privacy review](docs/workspace-privacy-review.md)
+
+Additional manual procedures: [turnover denominator review](docs/turnover-denominator-review.md) and [workspace isolation review](docs/workspace-isolation-review.md).

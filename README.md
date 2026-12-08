@@ -74,3 +74,7 @@ The SQLite and PostgreSQL schemas are distinct. PostgreSQL DDL is supplied for p
 - [Synthetic workspace privacy review](docs/workspace-privacy-review.md)
 
 Additional manual procedures: [turnover denominator review](docs/turnover-denominator-review.md) and [workspace isolation review](docs/workspace-isolation-review.md).
+
+## Workspace isolation review
+
+To manually check the public demo's isolation, open two separate browser profiles, make a fictional workspace edit in the first, and verify that the second still displays its own baseline. Within the first profile, switch roles and verify that the edit persists where the selected role permits access. Do not use actual employee records. This is a proposed regression check, not a newly executed test.

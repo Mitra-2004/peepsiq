@@ -185,5 +185,7 @@ for args in [
   ('UAT-08','Integration','Failure, retry, successful attendance and payroll',integration),
   ('UAT-09','Service desk','Ticket triage and mandatory evidence',incident)]:
     check(*args)
-(ROOT/'tests'/'api-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+(ROOT/'tests'/'api-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n', encoding='utf-8')
+client.close()
+session.cleanup()
 raise SystemExit(any(row['status']=='FAIL' for row in evidence))

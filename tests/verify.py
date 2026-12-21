@@ -7,6 +7,9 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+if not __debug__:
+    raise SystemExit("Run acceptance tests without -O or PYTHONOPTIMIZE; assertions must be enabled.")
+
 ROOT=Path(__file__).resolve().parents[1]
 session=tempfile.TemporaryDirectory()
 os.environ['PEEPSIQ_DB']=str(Path(session.name)/'acceptance.sqlite')

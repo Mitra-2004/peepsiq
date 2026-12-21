@@ -82,11 +82,11 @@ def export(path):
     with connect(path) as db:
         for table in ['departments','employee','requisition','candidate','attendance','review']:
             rows=db.execute(f'SELECT * FROM {table}')
-            with (ROOT/'data'/f'{table}.csv').open('w',newline='') as output:
+            with (ROOT/'data'/f'{table}.csv').open('w',encoding='utf-8',newline='') as output:
                 writer=csv.writer(output)
                 writer.writerow([column[0] for column in rows.description])
                 writer.writerows(rows)
-    (ROOT/'data'/'legacy-employees.csv').write_text('Staff Number,Full Name,Team,Role,Start Date,Annual CTC\nL0001,Nisha Bendre,Operations,Coordinator,26/11/2026,650000\nL0002,Om Sathe,Unknown,Analyst,26/11/2026,720000\nL0001,Ria Kale,People,Analyst,26/11/2026,580000\n')
+    (ROOT/'data'/'legacy-employees.csv').write_text('Staff Number,Full Name,Team,Role,Start Date,Annual CTC\nL0001,Nisha Bendre,Operations,Coordinator,26/11/2026,650000\nL0002,Om Sathe,Unknown,Analyst,26/11/2026,720000\nL0001,Ria Kale,People,Analyst,26/11/2026,580000\n', encoding='utf-8')
 
 if __name__=='__main__':
     path=ROOT/'peepsiq.sqlite'

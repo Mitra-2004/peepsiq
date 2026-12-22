@@ -20,7 +20,10 @@ class Conflict(StorageError):
 class BlobSnapshots:
     def __init__(self, token):
         self.token = token
-        self.store = token.split('_')[3]
+        parts = token.split('_', 4) if isinstance(token, str) else []
+        if len(parts) != 5 or parts[:3] != ['vercel', 'blob', 'rw'] or not parts[4]:
+            raise ValueError('Invalid Blob read-write token.')
+        self.store = parts[3]
         if not re.fullmatch(r'[A-Za-z0-9]+', self.store):
             raise ValueError('Invalid Blob store identifier.')
 
